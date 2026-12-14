@@ -1,9 +1,12 @@
+# Supabase 접속 설정 (민감 정보는 모두 환경 변수로 주입)
 spring:
   datasource:
+    # Session pooler 주소 (IPv4 지원, 5432 포트)
     url: jdbc:postgresql://aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres?sslmode=require
     driver-class-name: org.postgresql.Driver
     username: ${SUPABASE_DB_USERNAME}
     password: ${SUPABASE_DB_PASSWORD}
+    # 무료 플랜 연결 수 제한(15개)을 고려해 커넥션 풀을 작게 유지
     hikari:
       maximum-pool-size: 5
       connection-timeout: 10000
@@ -11,11 +14,13 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
+      # 테이블은 Supabase 에서 SQL 로 생성하고, JPA 는 구조 검증만 수행
       ddl-auto: validate
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+  # Supabase 가 발급한 JWT 를 JWKS 공개키(ES256)로 검증
   security:
     oauth2:
       resourceserver:
@@ -23,6 +28,7 @@ spring:
           jwk-set-uri: ${SUPABASE_URL}/auth/v1/.well-known/jwks.json
           jws-algorithms: ES256
 
+# AuthService 에서 사용하는 Supabase Auth 주소와 publishable key
 supabase:
   url: ${SUPABASE_URL}
   publishable-key: ${SUPABASE_PUBLISHABLE_KEY}

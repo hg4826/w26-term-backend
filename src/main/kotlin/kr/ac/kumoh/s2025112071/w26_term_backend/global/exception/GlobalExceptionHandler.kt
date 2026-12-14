@@ -12,11 +12,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.client.RestClientResponseException
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
 
+/**
+ * 전역 예외 처리기 (강의 자료 그대로 사용)
+ * - 서비스에서 던진 예외를 HTTP 상태 코드 + ErrorResponse 로 변환한다.
+ *   NoSuchElementException → 404, 검증 실패 → 400, Supabase 인증 실패 → 400/401/422
+ */
 @RestControllerAdvice
 class GlobalExceptionHandler {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
+    // 응원가가 없거나 다른 사용자의 응원가인 경우 (서비스에서 발생)
     @ExceptionHandler(NoSuchElementException::class)
     fun handleNotFound(e: NoSuchElementException): ResponseEntity<ErrorResponse> =
         ResponseEntity.status(HttpStatus.NOT_FOUND).body(
@@ -27,6 +33,7 @@ class GlobalExceptionHandler {
             )
         )
 
+    // @Valid 검증 실패: "필드명: 메시지" 형식으로 묶어서 반환
     @ExceptionHandler(MethodArgumentNotValidException::class)
     fun handleValidation(e: MethodArgumentNotValidException): ResponseEntity<ErrorResponse> {
         val errorMessage = e.bindingResult.fieldErrors

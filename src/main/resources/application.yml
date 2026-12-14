@@ -1,3 +1,4 @@
+# 공통 설정 (profiles.active=supabase 로 Supabase 접속 설정을 불러온다)
 spring:
   application:
     name: w26-term-backend
@@ -7,9 +8,11 @@ spring:
 springdoc:
   paths-to-exclude: /scalar/**
 
+# Scalar API 문서 (/scalar)
 scalar:
   enabled: true
   url: /v3/api-docs
 
+# CORS 허용 Origin: 배포 시 Render 환경 변수 CORS_ORIGIN 에 Vercel 주소(끝에 / 없이)를 지정
 cors:
   origin: ${CORS_ORIGIN:http://localhost:5173}

@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 
+// 로그인·회원가입 공통 요청 (강의 자료 그대로 사용)
 @Schema(description = "로그인 및 회원가입 요청")
 data class AuthRequest(
     @field:Email(message = "올바른 이메일 형식이 아닙니다.")
@@ -17,6 +18,7 @@ data class AuthRequest(
     val password: String
 )
 
+// refresh_token 재발급 요청
 @Schema(description = "토큰 재발급 요청")
 data class RefreshTokenRequest(
     @field:NotBlank(message = "리프레시 토큰은 필수입니다.")
@@ -24,6 +26,7 @@ data class RefreshTokenRequest(
     val refreshToken: String
 )
 
+// Supabase 응답의 snake_case 필드를 그대로 JSON 으로 내려준다.
 @Schema(description = "Supabase 토큰 응답")
 data class SupabaseTokenResponse(
     @JsonProperty("access_token")

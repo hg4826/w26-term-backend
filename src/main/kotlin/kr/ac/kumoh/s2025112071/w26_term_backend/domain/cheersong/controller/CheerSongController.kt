@@ -14,12 +14,18 @@ import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.web.bind.annotation.*
 import java.util.*
 
+/**
+ * 응원가 REST 컨트롤러 (/api/v1/cheer-songs)
+ * - SecurityConfig 에 의해 모든 요청은 Bearer 토큰(JWT) 인증이 필요하다.
+ * - @AuthenticationPrincipal 로 검증된 JWT 를 받아 sub(사용자 ID)를 꺼낸다.
+ */
 @Tag(name = "CheerSongs", description = "삼성 라이온즈 선수 응원가 관리 API")
 @RestController
 @RequestMapping("/api/v1/cheer-songs")
 class CheerSongController(
     private val cheerSongService: CheerSongService
 ) {
+    // POST /api/v1/cheer-songs → 201 Created
     @Operation(summary = "응원가 등록")
     @PostMapping
     fun createCheerSong(
@@ -30,6 +36,7 @@ class CheerSongController(
         return ResponseEntity.status(HttpStatus.CREATED).body(cheerSongService.createCheerSong(userId, request))
     }
 
+    // GET /api/v1/cheer-songs/{id} → 200 OK / 404
     @Operation(summary = "응원가 조회")
     @GetMapping("/{id}")
     fun getCheerSong(
@@ -40,6 +47,7 @@ class CheerSongController(
         return ResponseEntity.ok(cheerSongService.getCheerSong(userId, id))
     }
 
+    // GET /api/v1/cheer-songs → 200 OK (내 응원가 목록)
     @Operation(summary = "전체 조회")
     @GetMapping
     fun getAllCheerSongs(
@@ -49,6 +57,7 @@ class CheerSongController(
         return ResponseEntity.ok(cheerSongService.getAllCheerSongs(userId))
     }
 
+    // GET /api/v1/cheer-songs/search?playerName=영웅
     @Operation(summary = "선수 이름 검색")
     @GetMapping("/search")
     fun searchByPlayerName(
@@ -59,6 +68,7 @@ class CheerSongController(
         return ResponseEntity.ok(cheerSongService.searchByPlayerName(userId, playerName))
     }
 
+    // PUT /api/v1/cheer-songs/{id} → 200 OK
     @Operation(summary = "응원가 수정")
     @PutMapping("/{id}")
     fun updateCheerSong(
@@ -70,6 +80,7 @@ class CheerSongController(
         return ResponseEntity.ok(cheerSongService.updateCheerSong(userId, id, request))
     }
 
+    // DELETE /api/v1/cheer-songs/{id} → 204 No Content
     @Operation(summary = "응원가 삭제")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
